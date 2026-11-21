@@ -1,0 +1,24 @@
+{
+  "name": "in-the-color-park",
+  "version": "1.0.0",
+  "description": "A simple website about guessing the color based on the given hexcode that allows someone to somewhat understand/learn hexcodes, solely developed by Jazz. Inspired by Branko Stancevic's website made in CodePen (link is [here](https://codepen.io/landb/pen/bxVGVp)!)",
+  "main": "index.js",
+  "scripts": {
+    "build-css": "npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jhazmineaudrey/In-The-Colorpark.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/jhazmineaudrey/In-The-Colorpark/issues"
+  },
+  "homepage": "https://github.com/jhazmineaudrey/In-The-Colorpark#readme",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
