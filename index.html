@@ -23,15 +23,15 @@
         <script src="src/app.js" defer></script>
     </head>
     <body class="h-screen w-screen bg-[#4B86C9] dark:bg-[#191C20] flex">
-        <section id="LANDING-DIFFICULTY-SELECTION" class="relative h-full w-full flex flex-col place-content-center items-center justify-center bg-[#46609F] dark:bg-[#12141b]">
-            <h2 class="text-white text-center p-3"><b>Select a Difficulty.</b></h2>
-            <div id="DIFFICULTY-BTNS-CONTAINER" class="grid place-content-center gap-5 items-center justify-center p-5">
+        <section id="LANDING-DIFFICULTY-SELECTION" class="relative py-3 h-full w-full flex flex-col place-content-center items-center justify-center bg-[#46609F] dark:bg-[#12141b] overflow-hidden duration-100 outline-2 outline-white -outline-offset-14 sm:outline-offset-[-3vw] outline-dashed">
+            <h2 class="text-white text-center p-[6vh] text-[min(6vh,5vw)]"><b>Select a Difficulty.</b></h2>
+            <div id="DIFFICULTY-BTNS-CONTAINER" class="grid sm:grid-cols-3 place-content-center gap-5 sm:gap-[5vw] items-center justify-center pb-[3vh] px-5">
                 <button id="DIFF-EASY-BTN" class="difficulty-btn hover:bg-[#53b155] hover:dark:bg-[#1e5b1f]"> EASY </button>
                 <button id="DIFF-AVERAGE-BTN" class="difficulty-btn hover:bg-[#c7af57] hover:dark:bg-[#7b6412]"> AVERAGE </button>
                 <button id="DIFF-HARD-BTN" class="difficulty-btn hover:bg-[#b45959] hover:dark:bg-[#731d1d]"> HARD </button>
             </div>
             <input type="checkbox" checked id="DARK-MODE" class="invisible"></input>
-            <label id="DARK-MODE-LABEL" for="DARK-MODE" class="aspect-square cursor-pointer hover:bg-[#494496] dark:hover:bg-[#2e4577] rounded-xl h-[7%] p-1 border-2 flex items-center justify-center text-white border-white absolute top-5 right-5 after:content-['bedtime'] dark:after:content-['sunny'] duration-100"></label>
+            <label id="DARK-MODE-LABEL" for="DARK-MODE" class="aspect-square cursor-pointer hover:bg-[#494496] dark:hover:bg-[#2e4577] rounded-xl h-[7vh] p-1 border-2 flex items-center justify-center text-white border-white absolute top-7 right-7 sm:top-[4vw] sm:right-[4vw] after:content-['bedtime'] dark:after:content-['sunny'] duration-100"></label>
         </section>
     </body>
 </html>

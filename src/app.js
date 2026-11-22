@@ -1,5 +1,11 @@
 const body = document.querySelector("body")
 const darkmodebtn = document.querySelector("#DARK-MODE-LABEL");
+const diffbtns = document.querySelectorAll(".difficulty-btn")
+const easybtn = document.querySelector("#DIFF-EASY-BTN");
+const avebtn = document.querySelector("#DIFF-AVERAGE-BTN");
+const hardbtn = document.querySelector("#DIFF-HARD-BTN");
+const landiffsect = document.querySelector("#LANDING-DIFFICULTY-SELECTION")
+let difficulty
 
 document.addEventListener("DOMContentLoaded", () => {
     if (localStorage.getItem("theme")) {
@@ -16,3 +22,18 @@ darkmodebtn.addEventListener("click", () => {
         localStorage.setItem("theme", "light");
     };
 });
+
+diffbtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+        if (btn === easybtn) {
+            difficulty = "easy"
+            landiffsect.classList.add("done")
+        } else if (btn === avebtn) {
+            difficulty = "average"
+            landiffsect.classList.add("done")
+        } else if (btn === hardbtn) {
+            difficulty = "hard"
+            landiffsect.classList.add("done")
+        }
+    })
+})
