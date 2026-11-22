@@ -1,10 +1,10 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 .difficulty-btn {
-    @apply border-2 p-4 aspect-square border-white text-black dark:text-white flex-1 h-fit hover:scale-110 duration-100 cursor-pointer ease-in-out p-5
+    @apply border-2 p-4 aspect-square border-white text-white flex-1 h-fit hover:scale-110 duration-100 cursor-pointer ease-in-out p-5
 }
 
 #DARK-MODE-LABEL::after {
-    content: "sunny";
     font-family: "Material Icons";
 }

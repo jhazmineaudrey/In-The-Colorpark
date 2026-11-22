@@ -22,16 +22,16 @@
         <link href="src/output.css" rel="stylesheet"/>
         <script src="src/app.js" defer></script>
     </head>
-    <body class="h-screen w-screen p-4 bg-[#4B86C9] dark:bg-[#191C20] flex">
-        <section id="LANDING-DIFFICULTY-SELECTION" class="relative h-full w-full flex flex-col place-content-center items-center justify-center bg-[#46609F] dark:bg-[#17191e]">
-            <h2 class="text-black dark:text-white text-center p-3"><b>Select a Difficulty.</b></h2>
+    <body data-theme="dark" class="h-screen w-screen bg-[#4B86C9] dark:bg-[#191C20] flex">
+        <section id="LANDING-DIFFICULTY-SELECTION" class="relative h-full w-full flex flex-col place-content-center items-center justify-center bg-[#46609F] dark:bg-[#12141b]">
+            <h2 class="text-white text-center p-3"><b>Select a Difficulty.</b></h2>
             <div id="DIFFICULTY-BTNS-CONTAINER" class="grid place-content-center gap-5 items-center justify-center p-5">
-                <button class="difficulty-btn hover:dark:bg-[#1e5b1f]"> EASY </button>
-                <button class="difficulty-btn hover:dark:bg-[#7b6412]"> AVERAGE </button>
-                <button class="difficulty-btn hover:dark:bg-[#731d1d]"> HARD </button>
+                <button id="DIFF-EASY-BTN" class="difficulty-btn hover:bg-[#53b155] hover:dark:bg-[#1e5b1f]"> EASY </button>
+                <button id="DIFF-AVERAGE-BTN" class="difficulty-btn hover:bg-[#c7af57] hover:dark:bg-[#7b6412]"> AVERAGE </button>
+                <button id="DIFF-HARD-BTN" class="difficulty-btn hover:bg-[#b45959] hover:dark:bg-[#731d1d]"> HARD </button>
             </div>
-            <input type="checkbox" id="DARK-MODE" class="invisible"></input>
-            <label id="DARK-MODE-LABEL" for="DARK-MODE" class="aspect-square rounded-xl size-10 p-1 border-2 flex items-center justify-center dark:text-white dark:border-white absolute top-1 right-1"></label>
+            <input type="checkbox" checked id="DARK-MODE" class="invisible"></input>
+            <label id="DARK-MODE-LABEL" for="DARK-MODE" class="aspect-square cursor-pointer hover:bg-[#494496] dark:hover:bg-[#2e4577] rounded-xl h-[7%] p-1 border-2 flex items-center justify-center text-white border-white absolute top-5 right-5 after:content-['bedtime'] dark:after:content-['sunny'] duration-100"></label>
         </section>
     </body>
 </html>
