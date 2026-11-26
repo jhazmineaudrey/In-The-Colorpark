@@ -2,10 +2,11 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 .difficulty-btn {
-    @apply border-2 aspect-square border-white text-white flex-1 h-fit hover:scale-110 duration-100 cursor-pointer ease-in-out p-[1vw] w-[23vh] text-center overflow-clip text-[clamp(1rem,7vw,1.4rem)] sm:text-[clamp(1.4rem,2.3vw,1.6rem)]
+    @apply border-2 aspect-square border-white text-white flex-1 h-fit hover:scale-110 duration-100 cursor-pointer ease-in-out p-[1vw] w-[23vh] text-center 
+    overflow-clip text-[clamp(1rem,7vw,1.4rem)] sm:text-[clamp(1.4rem,2.3vw,1.6rem)]
 }
 
-#DARK-MODE-LABEL::after {
+#DARK-MODE-LABEL::after, #INTRO-BOX-CLOSE::after {
     font-family: "Material Icons";
 }
 
@@ -16,4 +17,27 @@
 @keyframes start {
     from { max-height: 100vh; opacity: 1; }
     to { max-height: 0; opacity: 0;}
+}
+
+
+
+/* INTROBOX */
+#INTRO-BOX[open] {animation: fadeIn 0.3s ease forwards;}
+#INTRO-BOX[open]::backdrop {background-color: rgb( 0 0 0 / 0.5);}
+
+#INTRO-BOX.closing {animation: fadeOut 0.3s ease forwards;}
+#INTRO-BOX.closing::backdrop {background-color: rgb( 0 0 0 / 0);}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; transform: translateY(0);}
+    to { opacity: 0; transform: translateY(-10px);}
+}
+
+.introbox-btn {
+    @apply bg-[#5c6b9e] hover:bg-[#54608f] dark:bg-[#423d6d] dark:hover:bg-[#322f57] hover:cursor-pointer p-2 rounded-md flex-1 duration-100
 }

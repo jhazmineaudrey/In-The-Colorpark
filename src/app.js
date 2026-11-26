@@ -1,16 +1,28 @@
-const body = document.querySelector("body")
+const body = document.querySelector("body");
 const darkmodebtn = document.querySelector("#DARK-MODE-LABEL");
-const diffbtns = document.querySelectorAll(".difficulty-btn")
+const diffbtns = document.querySelectorAll(".difficulty-btn");
 const easybtn = document.querySelector("#DIFF-EASY-BTN");
 const avebtn = document.querySelector("#DIFF-AVERAGE-BTN");
 const hardbtn = document.querySelector("#DIFF-HARD-BTN");
-const landiffsect = document.querySelector("#LANDING-DIFFICULTY-SELECTION")
+const landiffsect = document.querySelector("#LANDING-DIFFICULTY-SELECTION");
 let difficulty
+
+const introbox = document.querySelector("#INTRO-BOX");
+const declinebtn = document.querySelector("#INTROBOX-DECLINE");
+const surebtn = document.querySelector("#INTROBOX-ACCEPT");
+const hexcodebox = document.querySelector("#HEXCODE-INFO-BOX");
+//const introboxClose = document.querySelector("#INTRO-BOX-CLOSE")
 
 document.addEventListener("DOMContentLoaded", () => {
     if (localStorage.getItem("theme")) {
-        body.dataset.theme = localStorage.getItem("theme")
-    }
+        body.dataset.theme = localStorage.getItem("theme");
+    };
+    // introbox.showModal();
+    
+    // if (!(localStorage.getItem("has_visited"))) {
+    //     introbox.showModal();
+    //     localStorage.setItem("has_visited", true)
+    // }
 })
 
 darkmodebtn.addEventListener("click", () => {
@@ -37,3 +49,19 @@ diffbtns.forEach(btn => {
         }
     })
 })
+
+declinebtn.addEventListener("click", () => { closeModal(); })
+
+surebtn.addEventListener("click", () => {
+    closeModal();
+
+});
+
+function closeModal() {
+    introbox.classList.add("closing");
+
+    introbox.addEventListener("animationend", () => {
+        introbox.classList.remove("closing");
+        introbox.close()
+    }), {once: true};
+}
