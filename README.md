@@ -34,4 +34,12 @@ This site was made for me to learn some more JavaScript logic, and get more used
 - JavaScript
 
 ## Screenshots
-*To be Added!*
+<img width="1917" height="962" alt="image" src="https://github.com/user-attachments/assets/2dd7383a-cf51-46d9-96ca-c94360e5251b" />
+<img width="1917" height="962" alt="image" src="https://github.com/user-attachments/assets/943cb407-5462-42ed-81e4-35119f961a65" />
+<img width="1912" height="966" alt="image" src="https://github.com/user-attachments/assets/df4dbda3-3a1b-4ca6-8e78-e96baf509239" />
+<img width="1917" height="951" alt="image" src="https://github.com/user-attachments/assets/94be1961-d82d-4bc9-8915-8ad3d4de81c9" />
+<img width="1917" height="966" alt="image" src="https://github.com/user-attachments/assets/884d51d8-0780-4aac-b3e8-436cd856a0db" />
+
+
+
+
