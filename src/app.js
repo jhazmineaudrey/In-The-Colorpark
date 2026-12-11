@@ -18,6 +18,12 @@ const indicators = document.querySelector("#RIGHTWRONG-INDICATOR");
 const options = document.querySelectorAll(".color-option");
 const randHex = document.querySelector("#RANDOM-HEX");
 
+const streak = document.querySelector("#STREAK-COUNTER");
+const hstreak = document.querySelector("#HIGHEST-STREAK-COUNTER");
+
+let cur_streak = 0
+let highest_streak
+
 document.addEventListener("DOMContentLoaded", () => {
     if (localStorage.getItem("theme")) {
         body.dataset.theme = localStorage.getItem("theme");
@@ -27,6 +33,15 @@ document.addEventListener("DOMContentLoaded", () => {
         introbox.showModal();
         localStorage.setItem("has_visited", true)
     }
+
+    if (localStorage.getItem("hstreak") === null || localStorage.getItem("hstreak") === undefined) {
+        highest_streak = 0
+        hstreak.innerHTML = highest_streak
+    } else {
+        highest_streak = localStorage.getItem("hstreak")
+        hstreak.innerHTML = highest_streak
+    }
+    streak.innerHTML = cur_streak
     randomHex()
 })
 
@@ -106,6 +121,17 @@ function randomHex() {
     randomizeOpts(randHex.innerHTML)
 }
 
+
+function rgbStringToHex(rgb) {
+    const values = rgb.match(/\d+/g);
+    if (!values || values.length < 3) return null;
+
+    return '#' + values
+        .slice(0, 3)
+        .map(x => Number(x).toString(16).padStart(2, '0'))
+        .join('');
+};
+
 function randomizeOpts(generatedhex) {
     const children = opts.children
     const randindx = Math.floor(Math.random() * children.length);
@@ -113,10 +139,36 @@ function randomizeOpts(generatedhex) {
     randchild.style.backgroundColor = generatedhex
  
     Array.from(children).forEach((child) => {
-        if (!(child.style.backgroundColor == generatedhex)) {
+        if (!(rgbStringToHex(child.style.backgroundColor) === generatedhex)) {
             const num = Math.floor(Math.random() * 0x1000000);
             let newhex = "#" + num.toString(16).padStart(6, "0");
             child.style.backgroundColor = newhex
         }
     })
 }
+
+options.forEach(btn => {
+    btn.addEventListener("click", () => {
+        if (rgbStringToHex(btn.style.backgroundColor) == randHex.innerHTML) {
+            indicators.style.backgroundColor = "#23db3f"
+            cur_streak++
+            streak.innerHTML = cur_streak
+
+            if (cur_streak > highest_streak) {
+                console.log("hi")
+                highest_streak = cur_streak
+                hstreak.innerHTML = highest_streak
+                localStorage.setItem("hstreak", highest_streak)
+            }
+        } else {
+            indicators.style.backgroundColor = "#bf3232"
+            cur_streak = 0
+            streak.innerHTML = cur_streak
+        }
+        randomHex()
+        indicators.classList.add("anim")
+        indicators.addEventListener("animationend", () => {
+            indicators.classList.remove("anim")
+        })
+    })
+})
