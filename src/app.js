@@ -14,18 +14,20 @@ const hexcodebox = document.querySelector("#HEXCODE-INFO-BOX");
 const hexinfoclose = document.querySelector("#HEXCODE-INFO-CLOSE");
 
 const opts = document.querySelector("#OPTIONS-CONTAINER");
-const options = document.querySelectorAll(".color-option")
+const indicators = document.querySelector("#RIGHTWRONG-INDICATOR");
+const options = document.querySelectorAll(".color-option");
+const randHex = document.querySelector("#RANDOM-HEX");
 
 document.addEventListener("DOMContentLoaded", () => {
     if (localStorage.getItem("theme")) {
         body.dataset.theme = localStorage.getItem("theme");
     };
     // introbox.showModal();
-
     if (!(localStorage.getItem("has_visited"))) {
         introbox.showModal();
         localStorage.setItem("has_visited", true)
     }
+    randomHex()
 })
 
 darkmodebtn.addEventListener("click", () => {
@@ -51,6 +53,7 @@ diffbtns.forEach(btn => {
                 }
                 i++
             })
+            randomHex()
         } else if (btn === avebtn) {
             difficulty = "average"
             landiffsect.classList.add("done")
@@ -62,11 +65,13 @@ diffbtns.forEach(btn => {
                 }
                 i++
             })
+            randomHex()
         } else if (btn === hardbtn) {
             difficulty = "hard"
             landiffsect.classList.add("done")
             opts.classList.add("grid-rows-3")
         }
+        randomHex()
     })
 })
 
@@ -93,4 +98,25 @@ function hexcodeboxCloseModal() {
         hexcodebox.classList.remove("closing");
         hexcodebox.close()
     }, { once: true });
+}
+
+function randomHex() {
+    const num = Math.floor(Math.random() * 0x1000000);
+    randHex.innerHTML = "#" + num.toString(16).padStart(6, "0");
+    randomizeOpts(randHex.innerHTML)
+}
+
+function randomizeOpts(generatedhex) {
+    const children = opts.children
+    const randindx = Math.floor(Math.random() * children.length);
+    const randchild = children[randindx]
+    randchild.style.backgroundColor = generatedhex
+ 
+    Array.from(children).forEach((child) => {
+        if (!(child.style.backgroundColor == generatedhex)) {
+            const num = Math.floor(Math.random() * 0x1000000);
+            let newhex = "#" + num.toString(16).padStart(6, "0");
+            child.style.backgroundColor = newhex
+        }
+    })
 }
