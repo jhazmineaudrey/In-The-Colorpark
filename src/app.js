@@ -11,14 +11,15 @@ const introbox = document.querySelector("#INTRO-BOX");
 const declinebtn = document.querySelector("#INTROBOX-DECLINE");
 const surebtn = document.querySelector("#INTROBOX-ACCEPT");
 const hexcodebox = document.querySelector("#HEXCODE-INFO-BOX");
-//const introboxClose = document.querySelector("#INTRO-BOX-CLOSE")
+const hexinfoclose = document.querySelector("#HEXCODE-INFO-CLOSE");
 
 document.addEventListener("DOMContentLoaded", () => {
     if (localStorage.getItem("theme")) {
         body.dataset.theme = localStorage.getItem("theme");
     };
+    hexcodebox.showModal()
     // introbox.showModal();
-    
+
     // if (!(localStorage.getItem("has_visited"))) {
     //     introbox.showModal();
     //     localStorage.setItem("has_visited", true)
@@ -50,18 +51,23 @@ diffbtns.forEach(btn => {
     })
 })
 
-declinebtn.addEventListener("click", () => { closeModal(); })
-
-surebtn.addEventListener("click", () => {
-    closeModal();
-
-});
-
-function closeModal() {
+declinebtn.addEventListener("click", () => { introboxCloseModal(); })
+surebtn.addEventListener("click", () => { introboxCloseModal(); });
+function introboxCloseModal() {
     introbox.classList.add("closing");
 
     introbox.addEventListener("animationend", () => {
         introbox.classList.remove("closing");
         introbox.close()
+    }), {once: true};
+}
+
+hexinfoclose.addEventListener("click", () => { hexcodeboxCloseModal() })
+function hexcodeboxCloseModal() {
+    hexcodebox.classList.add("closing");
+
+    hexcodebox.addEventListener("animationend", () => {
+        hexcodebox.classList.remove("closing");
+        hexcodebox.close()
     }), {once: true};
 }
