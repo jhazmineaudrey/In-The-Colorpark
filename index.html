@@ -59,7 +59,7 @@
             </section>
         </dialog>
 
-        <section id="LANDING-DIFFICULTY-SELECTION" class="done absolute py-3 h-full w-full flex flex-col place-content-center items-center justify-center bg-[#46609F] dark:bg-[#12141b] overflow-hidden duration-100 outline-2 outline-white -outline-offset-14 sm:outline-offset-[-3vw] outline-dashed z-50">
+        <section id="LANDING-DIFFICULTY-SELECTION" class="absolute py-3 h-full w-full flex flex-col place-content-center items-center justify-center bg-[#46609F] dark:bg-[#12141b] overflow-hidden duration-100 outline-2 outline-white -outline-offset-14 sm:outline-offset-[-3vw] outline-dashed z-50">
             <h2 class="text-white text-center p-[6vh] text-[min(6vh,5vw)]"><b>Select a Difficulty.</b></h2>
             <div id="DIFFICULTY-BTNS-CONTAINER" class="grid sm:grid-cols-3 place-content-center gap-5 sm:gap-[5vw] items-center justify-center pb-[3vh] px-5">
                 <button id="DIFF-EASY-BTN" class="difficulty-btn hover:bg-[#53b155] hover:dark:bg-[#157915]"> EASY </button>
@@ -74,7 +74,9 @@
         </div>
         <section id="GAMEPLAY-SECTION" class="relative flex flex-col w-full h-full items-center justify-center gap-10">
             <span class="absolute top-10 left-10 text-white text-[clamp(0.8rem,3vw,1.4rem)] bg-[#477fb4] dark:bg-[#293d6a] p-2 rounded-xl"><b>STREAK: <span id="STREAK-COUNTER">0</span></b></span>
-            <span class="absolute top-25 left-10 text-white text-[clamp(0.8rem,3vw,1.4rem)] bg-[#477fb4] dark:bg-[#293d6a] p-2 rounded-xl"><b>HIGHEST STREAK: <span id="HIGHEST-STREAK-COUNTER">0</span></b></span>
+            <span class="hidden highest-streak-counter"><b>HIGHEST STREAK: <span id="E-HIGHEST-STREAK-COUNTER">0</span></b></span>
+            <span class="hidden highest-streak-counter"><b>HIGHEST STREAK: <span id="A-HIGHEST-STREAK-COUNTER">0</span></b></span>
+            <span class="hidden highest-streak-counter"><b>HIGHEST STREAK: <span id="H-HIGHEST-STREAK-COUNTER">0</span></b></span>
             <span class="text-white text-[clamp(1.1rem,6vw,2.6rem)] bg-[#477fb4] dark:bg-[#293d6a] p-2 rounded-xl"><b id="RANDOM-HEX">#000000</b></span>
             <div id="OPTIONS-CONTAINER" class="grid grid-cols-3 w-fit h-fit bg-[#3e7abb] dark:bg-[#293d6a] rounded-xl p-5 gap-5">
                 <div class="color-option"></div>

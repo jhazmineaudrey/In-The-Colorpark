@@ -10,6 +10,10 @@
     @apply aspect-square w-40 rounded-md hover:scale-110 duration-100 cursor-pointer
 }
 
+.highest-streak-counter {
+    @apply absolute top-25 left-10 text-white text-[clamp(0.8rem,3vw,1.4rem)] bg-[#477fb4] dark:bg-[#293d6a] p-2 rounded-xl
+}
+
 #DARK-MODE-LABEL::after, #INTRO-BOX-CLOSE::after, #HEXCODE-INFO-CLOSE::after {
     font-family: "Material Icons";
 }
