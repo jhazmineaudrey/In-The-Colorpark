@@ -37,15 +37,19 @@
             </div>
         </dialog>
 
-        <dialog id="HEXCODE-INFO-BOX" class=" max-w-[80%] max-h-[80%] overflow-y-hidden overflow-x-hidden w-fit h-[80%] p-5 rounded-2xl text-white bg-gray-800
-        self-center place-self-center text-center flex justify-center items-center">
+        <dialog id="HEXCODE-INFO-BOX" class=" w-[85%] max-w-160 max-h-[80%] overflow-y-hidden overflow-x-hidden h-[80%] p-5 rounded-2xl text-white
+        self-center place-self-center text-center flex justify-around bg-[#41596b] dark:bg-[#283047] ">
             <button id="HEXCODE-INFO-CLOSE" class="absolute aspect-square px-1 top-2 right-2 after:content-['close'] hover:bg-red-500 dark:hover:bg-red-700 cursor-pointer duration-100 rounded-sm"></button>
-            <section id="HEXCODES-INTRO" class="">
-                <h2 class="text-xl"><b>HEXCODES</b></h2>
-                <h3 class="text-xs"><i>(Hexadecimal Codes!)</i></h3>
+            <section id="HEXCODES-INTRO" class="h-full place-content-center">
+                <h2 class="text-[clamp(1.1rem,6vw,2.6rem)]"><b>HEXCODES</b></h2>
+                <h3 class="text-[clamp(0.8rem,3.5vw,1.5rem)]"><i>(Hexadecimal Codes!)</i></h3>
                 <br><hr><br>
-                To put it simply, <b>hexcodes</b> (short for hexadecimal codes), is another way to represent a specific shade of color, similar to rgb().
-                <br><br> It still conveys how intense the <span class="text-red-600">red</span>, <span class="text-green-400">green</span>, and <span class="text-blue-500">blue</span> colors are in the color, but instead of a 3 digit number like in rgb, it converts those numbers to <b>hexadecimal form</b>.
+                <span class="text-[clamp(0.8rem,2.7vw,1.3rem)]">To put it simply, <b>hexcodes</b> (short for hexadecimal codes), is another way to represent a specific shade of color, similar to rgb().</span>
+                <br><br><span class="text-[clamp(0.8rem,2.7vw,1.3rem)]">It still conveys how intense the <span class="text-red-600">red</span>, <span class="text-green-400">green</span>, and <span class="text-blue-500">blue</span> colors are in the color, but instead of a 3 digit number like in rgb, it converts those numbers to <b>hexadecimal form</b>:</span>
+                <article class="flex justify-center items-center mt-5"> 
+                    <span class="text-[clamp(0.8rem,2.7vw,1.3rem)]"><b>#<span class="text-red-600">d1</span><span class="text-green-400">81</span><span class="text-blue-500">ff</span> gives the color: </span></b>
+                    <div class="bg-[#d181ff] rounded-2xl p-4 aspect-square place-self-center-safe ml-1"></div>
+                </article>
                 <br>
             </section>
             <section id="HEX-VISUALINFO" class="hidden">

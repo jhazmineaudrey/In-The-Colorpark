@@ -17,8 +17,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (localStorage.getItem("theme")) {
         body.dataset.theme = localStorage.getItem("theme");
     };
-    hexcodebox.showModal()
-    // introbox.showModal();
+    // hexcodebox.showModal()
+    introbox.showModal();
 
     // if (!(localStorage.getItem("has_visited"))) {
     //     introbox.showModal();
@@ -60,9 +60,11 @@ function introboxCloseModal() {
         introbox.classList.remove("closing");
         introbox.close()
     }), {once: true};
+
+    hexcodebox.showModal()
 }
 
-hexinfoclose.addEventListener("click", () => { hexcodeboxCloseModal() })
+hexinfoclose.addEventListener("click", () => { hexcodeboxCloseModal(); })
 function hexcodeboxCloseModal() {
     hexcodebox.classList.add("closing");
 
