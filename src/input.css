@@ -6,12 +6,17 @@
     overflow-clip text-[clamp(1rem,7vw,1.4rem)] sm:text-[clamp(1.4rem,2.3vw,1.6rem)]
 }
 
+.color-option {
+    @apply aspect-square w-40 rounded-md hover:scale-110 duration-100 cursor-pointer
+}
+
 #DARK-MODE-LABEL::after, #INTRO-BOX-CLOSE::after, #HEXCODE-INFO-CLOSE::after {
     font-family: "Material Icons";
 }
 
 #LANDING-DIFFICULTY-SELECTION.done {
     animation: start 0.5s ease-in-out forwards;
+    pointer-events: none;
 }
 
 @keyframes start {
@@ -28,7 +33,7 @@
 #INTRO-BOX.closing {animation: fadeOut 0.3s ease forwards;}
 #INTRO-BOX.closing::backdrop {background-color: rgb( 0 0 0 / 0);}
 
-#HEXCODE-INFO-BOX[open] {animation: fadeIn 0.3s ease forwards;}
+#HEXCODE-INFO-BOX[open] {animation: fadeIn 0.3s ease forwards; display: flex;}
 #HEXCODE-INFO-BOX[open]::backdrop {background-color: rgb( 0 0 0 / 0.5);}
 
 #HEXCODE-INFO-BOX.closing {animation: fadeOut 0.3s ease forwards;}
